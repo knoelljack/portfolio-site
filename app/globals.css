@@ -81,7 +81,8 @@
 
    Below 768px the card shows either the list or one item's
    detail; from 768px up it shows both side by side. The same
-   two queries are in components/palette/usePalette.ts.
+   breakpoint is MOBILE in components/palette/usePalette.ts and
+   SHOT_SIZES in components/palette/Shot.tsx.
    ============================================================ */
 
 .page {
