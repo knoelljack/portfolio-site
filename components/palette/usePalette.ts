@@ -163,8 +163,9 @@ export function usePalette() {
   useEffect(() => {
     // The hash never reaches the server, so the first render cannot know it.
     latestSync.current(true);
+    // Not popstate: a traversal to a fragment entry can clear focus after
+    // popstate, while hashchange fires once the traversal is done.
     const sync = () => latestSync.current();
-    window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
 
     if (window.matchMedia('(pointer: fine)').matches) {
@@ -185,7 +186,6 @@ export function usePalette() {
     const cancelPreload = preloadShots();
 
     return () => {
-      window.removeEventListener('popstate', sync);
       window.removeEventListener('hashchange', sync);
       window.removeEventListener('keydown', onKey);
       cancelPreload();
