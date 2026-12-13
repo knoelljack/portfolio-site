@@ -107,6 +107,8 @@ export function usePalette() {
     });
     if (fromList) {
       opened.current = id;
+      if (location.hash)
+        history.replaceState(history.state, '', location.pathname + location.search);
       history.pushState({ palette: 'detail' }, '', `#${id}`);
     } else {
       history.replaceState({ palette: history.state?.palette }, '', `#${id}`);
@@ -204,7 +206,7 @@ export function usePalette() {
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (!shown.length) return;
-      if (isMobile()) open(sel);
+      if (isMobile()) open(shown[0].id);
       else if (project) document.getElementById(IDS.open)?.click();
       else focus(sel === 'contact' ? (status === 'sent' ? IDS.sent : IDS.name) : IDS.title);
     }
