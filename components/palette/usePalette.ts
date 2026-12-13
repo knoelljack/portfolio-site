@@ -107,7 +107,7 @@ export function usePalette() {
     });
     if (fromList) {
       opened.current = id;
-      if (location.hash)
+      if (itemFromHash(location.hash))
         history.replaceState(history.state, '', location.pathname + location.search);
       history.pushState({ palette: 'detail' }, '', `#${id}`);
     } else {
