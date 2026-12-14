@@ -26,8 +26,8 @@ if you intend to exercise the contact form.
 `app/globals.css` is the single source of truth for the visual language — tokens,
 type scale, and every component class the palette uses. Components in
 `components/palette/` are expected to reach for those classes rather than
-re-deriving colour or spacing in Tailwind utilities. The 768px layout switch
-lives in both the stylesheet and `MOBILE` in `components/palette/usePalette.ts`;
+re-deriving colour or spacing in Tailwind utilities. The 768px breakpoint is
+repeated in TypeScript; the LAYOUT comment in `app/globals.css` lists where, so
 change them together.
 
 ## Maintaining this file
