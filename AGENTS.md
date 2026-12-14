@@ -19,14 +19,16 @@ if you intend to exercise the contact form.
   The reliable fix is `rm -rf .next` and restarting the dev server.
 - **Lightning CSS rewrites `overflow-x: clip` to `hidden`** for this project's
   browser targets, so `clip` cannot be used to get a clipping guard that spares
-  `position: sticky`. See the comment on `html` in `app/globals.css`.
+  `position: sticky`.
 
 ## Design system
 
 `app/globals.css` is the single source of truth for the visual language — tokens,
-type scale, and every component class the sections use. Sections in
-`components/story/` are expected to reach for those classes rather than
-re-deriving colour or spacing in Tailwind utilities.
+type scale, and every component class the palette uses. Components in
+`components/palette/` are expected to reach for those classes rather than
+re-deriving colour or spacing in Tailwind utilities. The 768px breakpoint is
+repeated in TypeScript; the LAYOUT comment in `app/globals.css` lists where, so
+change them together.
 
 ## Maintaining this file
 
